@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oro Gold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170c22);--ink:light-dark(#2a1240,#f6eefc);--soft:light-dark(#f6f1fb,#241634);--line:light-dark(#e6dcef,#3a2a4c);--gold:#ffc928;--plum:#2a1240;--hot:#e4258f;--mute:light-dark(#6d5a80,#bfaed0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,34px)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.btn{min-height:48px;padding:10px 20px;border-radius:999px;border:0;font-weight:800;font-size:16px}
+.btn.main{background:var(--plum);color:#fff}
+:root:not([data-theme=light]) .btn.main{background:light-dark(var(--plum),var(--gold));color:light-dark(#fff,var(--plum))}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--gold);color:var(--plum)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Baloo 2";font-weight:800;font-size:28px;letter-spacing:-.5px}
+.logo span{color:var(--hot)}
+.hero h1{font-size:clamp(34px,6vw,52px);margin:18px 0 6px;max-width:16ch}
+.hero p{margin:0;font-size:17px;max-width:52ch}
+.stage{margin-top:22px;background:#fff8dc;border-radius:28px;padding:clamp(14px,3vw,28px);box-shadow:0 10px 0 rgba(42,18,64,.12)}
+.stage svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 4px rgba(42,18,64,.18))}
+.stagefoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.price{font-family:"Baloo 2";font-weight:800;font-size:40px;line-height:1;white-space:nowrap}
+.desc{font-weight:600}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div class="top"><div class="logo">Oro <span>Gold</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="https://www.instagram.com/orogoldpty/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Instagram</a><a class="btn ghost" href="#carrito" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Mi pedido · <b id="cartCount" style="margin-left:6px">0</b></a></div></div>
+  <h1>Diseña tu pulsera o collar y Oro lo teje para ti</h1>
+  <p>Escoge el tejido y tus colores de su caja de ligas. La ves armarse aquí mismo, la pides por WhatsApp y te llega a la casa.</p>
+  <div class="stage">
+   <svg id="preview" viewBox="0 0 760 120" role="img" aria-label="Vista previa de tu pulsera"></svg>
+   <div class="stagefoot"><div class="desc" id="desc">Escoge tus colores abajo</div><div class="price" id="price">$0</div></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.steps{display:grid;gap:34px}
+.step h3{font-size:22px;margin-bottom:12px}
+.step h3 b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--hot);color:#fff;font-size:17px;margin-right:8px;vertical-align:2px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:48px;padding:10px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-weight:800;text-align:left}
+.opt small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--plum);background:var(--soft);box-shadow:inset 0 0 0 1px var(--plum)}
+:root .opt[aria-pressed=true]{border-color:light-dark(var(--plum),var(--gold))}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.sw{position:relative;border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:10px 4px 8px;display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:700;line-height:1.15;min-height:96px}
+.sw svg{width:46px;height:46px}
+.sw[aria-pressed=true]{border-color:var(--hot);background:var(--soft)}
+.sw .n{position:absolute;top:-8px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;display:none;place-items:center;font-size:14px}
+.sw[aria-pressed=true] .n{display:grid}
+.sw:disabled{opacity:.4;cursor:not-allowed}
+.sw:disabled::after{content:"Agotado";position:absolute;bottom:4px;font-size:11px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px}
+.qty button{width:48px;height:46px;border:0;background:none;font-size:22px;font-weight:800}
+.qty output{min-width:32px;text-align:center;font-weight:800}
+.hint{margin:8px 0 0}
+</style>
+<main class="band"><div class="wrap steps">
+ <section class="step"><h3><b>1</b>¿Pulsera o collar?</h3><div class="opts" id="types"></div>
+  <h3 style="margin-top:20px">Tejido</h3><div class="opts" id="styles"></div></section>
+ <section class="step"><h3><b>2</b>Tus colores</h3>
+  <p class="small hint" style="margin:-4px 0 12px">Toca hasta 6. El número dice el orden en que se tejen.</p>
+  <div class="pal" id="pal"></div>
+  <div class="row" style="margin-top:14px"><div class="opts" id="patterns"></div><button class="btn ghost" id="surprise">Sorpréndeme</button><button class="btn ghost" id="clear">Borrar</button></div>
+ </section>
+ <section class="step"><h3><b>3</b>Talla y cantidad</h3>
+  <div class="row"><div class="opts" id="sizes"></div><div class="qty"><button id="minus" aria-label="Menos">−</button><output id="qty">1</output><button id="plus" aria-label="Más">+</button></div></div>
+ </section>
+ <div class="row"><button class="btn main" id="add" style="padding-inline:30px">Agregar al pedido</button><span class="small" id="addMsg" role="status"></span></div>
+</div></main>
+
+<style>
+.ready{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--bg);border-radius:22px;padding:16px;display:grid;gap:10px;border:2px solid var(--line)}
+.card svg{width:100%;height:auto;filter:drop-shadow(0 4px 3px rgba(42,18,64,.15))}
+.card h3{font-size:21px}
+.card .row{justify-content:space-between}
+.card .btn{min-height:44px;padding:8px 14px;font-size:15px}
+</style>
+<section class="band ready"><div class="wrap">
+ <h2>Combos favoritos de Oro</h2>
+ <p style="margin:8px 0 0">Listos para pedir así, o tócalos para cambiarles algo.</p>
+ <div class="cards" id="combos"></div>
+</div></section>
+
+<style>
+.cart{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.cart{grid-template-columns:minmax(0,1fr)}}
+.items{display:grid;gap:10px;margin-top:14px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border:2px solid var(--line);border-radius:16px}
+.item .dots{display:flex;gap:4px;flex-wrap:wrap}
+.item .dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.15)}
+.item b{white-space:nowrap}
+.item button{border:0;background:none;color:var(--hot);font-weight:800;padding:0;min-height:32px;justify-self:end}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:16px;color:var(--mute)}
+form{display:grid;gap:12px;background:var(--soft);padding:20px;border-radius:22px}
+label{font-weight:800;display:grid;gap:4px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.tot{display:flex;justify-content:space-between;font-family:"Baloo 2";font-size:26px;font-weight:800;border-top:2px solid var(--line);padding-top:10px}
+.wa{background:#1fae54;color:#fff;width:100%}
+</style>
+<section class="band" id="carrito"><div class="wrap cart">
+ <div><h2>Tu pedido</h2><div class="items" id="items"></div></div>
+ <form id="form">
+  <label>Tu nombre<input id="name" autocomplete="name" required></label>
+  <label>Entrega<select id="zone"></select></label>
+  <label>Dirección o sector<input id="addr" autocomplete="street-address" placeholder="Ej. Costa del Este, edificio…"></label>
+  <label>Nota para Oro <textarea id="note" rows="2" placeholder="Es regalo, quiero letras, etc."></textarea></label>
+  <div class="small" id="lines"></div>
+  <div class="tot"><span>Total</span><span id="total">$0</span></div>
+  <button class="btn wa" type="submit">Enviar pedido por WhatsApp</button>
+  <p class="small" style="margin:0" id="formMsg" role="status">Te confirmamos y pagas con Yappy. Oro la teje y te la mandamos.</p>
+ </form>
+</div></section>
+
+<style>
+.how{background:var(--plum);color:#fff}
+.how ol{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.how li{background:rgba(255,255,255,.08);border-radius:20px;padding:18px}
+.how li b{display:block;font-family:"Baloo 2";font-size:22px;color:var(--gold)}
+footer{padding:24px max(5vw,16px);text-align:center}
+</style>
+<section class="band how"><div class="wrap">
+ <h2>Así funciona</h2>
+ <ol>
+  <li><b>Diseñas</b>Escoges tejido, colores y talla. Puedes pedir varias.</li>
+  <li><b>Confirmas</b>Te escribimos por WhatsApp con el total y la fecha.</li>
+  <li><b>Pagas con Yappy</b>Al confirmar. Oro empieza a tejer.</li>
+  <li><b>Te llega</b>Delivery a tu casa o la recoges.</li>
+ </ol>
+</div></section>
+<footer class="small">Oro Gold · Pulseras y collares hechos a mano en Panamá · <a href="https://www.instagram.com/orogoldpty/" target="_blank" rel="noopener" style="color:var(--hot);font-weight:800">Instagram @orogoldpty</a> · orogoldpty.com</footer>
+
+<script>
+{
+const PHONE = "50762258160";
+const SOLD_OUT = []; // ids de colores agotados, ej. ["rojo"]
+
+const COLORS=[
+ {id:"fucsia",n:"Fucsia",c:["#e4258f"]},{id:"verdeagua",n:"Verde agua",c:["#0f9b8e"]},{id:"morado",n:"Morado",c:["#7b3fc6"]},
+ {id:"amarillo",n:"Amarillo",c:["#ffd23f"]},{id:"naranja",n:"Naranja",c:["#ff5a1f"]},{id:"celeste",n:"Celeste",c:["#8ec9ee"]},
+ {id:"rojo",n:"Rojo",c:["#e8202a"]},{id:"lila",n:"Lila",c:["#c9b2ea"]},{id:"blanco",n:"Blanco",c:["#f1f1f1"]},
+ {id:"neon",n:"Verde neón",c:["#6be63c"]},{id:"rosa",n:"Rosa pastel",c:["#f6bcc4"]},{id:"turquesa",n:"Turquesa",c:["#23a6c9"]},
+ {id:"cristal",n:"Transparente",c:["rgba(185,205,222,.8)"]},{id:"negro",n:"Negro",c:["#1d1d1f"]},
+ {id:"moradoray",n:"Morado rayado",c:["#8a3fc8","#e0b4ee"]},{id:"aquaray",n:"Verde agua rayado",c:["#1a9e94","#e9f6f3"]},
+ {id:"magentaray",n:"Magenta rayado",c:["#9c36b5","#f06db0"]},{id:"limaray",n:"Lima rayado",c:["#5fd03a","#d8f7a0"]},
+ {id:"naranjaray",n:"Naranja rayado",c:["#ff6f1a","#ffd6ad"]},
+ {id:"mix",n:"Mix arcoíris",mix:1,c:["#e8202a","#ffd23f","#23a6c9","#6be63c","#e4258f","#ff5a1f","#7b3fc6"]},
+ {id:"pastel",n:"Mix pastel",mix:1,c:["#f6bcc4","#c9b2ea","#8ec9ee","#bdebd9","#fff1a8"]}
+];
+const STYLES=[{id:"sencilla",n:"Sencilla",d:"Cadenita clásica",p:3},{id:"fishtail",n:"Cola de pez",d:"Gruesa y tupida",p:5},{id:"triple",n:"Triple",d:"Tres hileras, ancha",p:7}];
+const PATTERNS=[{id:"alt",n:"Alternado"},{id:"blq",n:"Por bloques"}];
+const TYPES=[{id:"pulsera",n:"Pulsera",d:"Para la muñeca"},{id:"collar",n:"Collar",d:"Doble de largo · x2"}];
+const SIZESBY={pulsera:[{id:"nino",n:"Niño",d:"15 cm"},{id:"adulto",n:"Adulto",d:"18 cm"},{id:"grande",n:"Grande",d:"20 cm"}],collar:[{id:"nino",n:"Niño",d:"38 cm"},{id:"adulto",n:"Adulto",d:"45 cm"},{id:"grande",n:"Largo",d:"50 cm"}]};
+const tp=x=>x.t||"pulsera";
+const ZONES=[{n:"Retiro (coordinamos)",p:0},{n:"Delivery Ciudad de Panamá",p:4},{n:"Fuera de la ciudad (a coordinar)",p:0}];
+const COMBOS=[
+ {n:"Arcoíris",s:"fishtail",c:["rojo","naranja","amarillo","neon","turquesa","morado"],pt:"alt"},
+ {n:"Playa Panamá",s:"fishtail",c:["turquesa","verdeagua","amarillo","blanco"],pt:"blq"},
+ {n:"Algodón de azúcar",s:"sencilla",c:["rosa","lila","celeste"],pt:"alt"},
+ {n:"Noche de fiesta",s:"triple",c:["negro","fucsia","morado"],pt:"alt"},
+ {n:"Rayaditas",s:"sencilla",c:["moradoray","aquaray","naranjaray"],pt:"alt"},
+ {n:"Lluvia de colores",s:"fishtail",c:["mix"],pt:"alt"}
+];
+const byId=id=>COLORS.find(c=>c.id===id);
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toFixed(n%1?2:0);
+
+let st={t:"pulsera",s:"fishtail",c:["fucsia","turquesa","amarillo"],pt:"alt",z:"adulto",q:1};
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("oroCart")||"[]")}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("oroCart",JSON.stringify(cart))}catch(e){}};
+
+function ring(x,y,rx,ry,rot,col,i){
+ const cc=col.mix?[col.c[(i*5+3)%col.c.length]]:col.c;
+ const t=`transform="rotate(${rot} ${x} ${y})"`;
+ const e=(s,w,x2="")=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${t} fill="none" stroke="${s}" stroke-width="${w}" ${x2}/>`;
+ let o=e(cc[0],7);
+ if(cc.length===2)o+=e(cc[1],7,'stroke-dasharray="5 6"');
+ return o+e("rgba(255,255,255,.5)",1.6);
+}
+function bracelet(s,ids,pt,t){
+ let seq=ids.map(byId).filter(Boolean);
+ if(!seq.length)seq=[{c:["rgba(150,140,165,.35)"]}];
+ if(pt==="blq")seq=seq.flatMap(c=>[c,c,c]);
+ const k=i=>seq[i%seq.length];let o="";
+ const C=t==="collar",Y=(x,y)=>C?y+130*(1-((x-380)/372)**2):y;
+ if(s==="sencilla")for(let i=0;i<24;i++){const x=28+i*29.5;o+=ring(x,Y(x,60),22,13,0,k(i),i)}
+ else if(s==="fishtail")for(let i=0;i<40;i++){const x=24+i*18;o+=ring(x,Y(x,50),17,9,38,k(i),i)+ring(x,Y(x,70),17,9,-38,k(i),i)}
+ else for(let r=0;r<3;r++)for(let i=0;i<25;i++){const x=28+i*28.5+(r%2)*6;o+=ring(x,Y(x,32+r*28),20,10,0,k(i+r),i+r)}
+ const clip=x=>`<rect x="${x}" y="48" width="14" height="24" rx="7" fill="rgba(185,205,222,.9)" stroke="rgba(90,110,130,.5)"/>`;
+ return clip(2)+o+clip(744)+(C?`<circle cx="380" cy="${Y(380,60)+34}" r="16" fill="#ffc928" stroke="#c99400" stroke-width="3"/><path d="M372 ${Y(380,60)+34}l8-8 8 8-8 8z" fill="#fff" opacity=".7"/>`:"");
+}
+const priceOf=x=>STYLES.find(s=>s.id===x.s).p*(tp(x)==="collar"?2:1)*x.q;
+const label=x=>`${tp(x)==="collar"?"Collar":"Pulsera"} ${STYLES.find(s=>s.id===x.s).n.toLowerCase()} · ${SIZESBY[tp(x)].find(s=>s.id===x.z).n}`;
+const colorNames=x=>x.c.map(id=>byId(id).n).join(", ")+(x.c.length>1?` (${PATTERNS.find(p=>p.id===x.pt).n.toLowerCase()})`:"");
+
+function opts(el,list,key,sub){
+ $(el).innerHTML=list.map(o=>`<button class="opt" data-v="${o.id}" aria-pressed="${st[key]===o.id}">${o.n}${sub&&o[sub]?`<small>${o[sub]}${o.p?" · $"+o.p*(st.t==="collar"?2:1):""}</small>`:""}</button>`).join("");
+}
+function render(){
+ opts("types",TYPES,"t","d");opts("styles",STYLES,"s","d");opts("patterns",PATTERNS,"pt");opts("sizes",SIZESBY[st.t],"z","d");
+ $("preview").setAttribute("viewBox",st.t==="collar"?"0 0 760 260":"0 0 760 120");
+ $("pal").innerHTML=COLORS.map(c=>{const n=st.c.indexOf(c.id)+1;const so=SOLD_OUT.includes(c.id);
+  return `<button class="sw" data-id="${c.id}" aria-pressed="${n>0}" ${so?"disabled":""}><span class="n">${n||""}</span><svg viewBox="0 0 46 46">${ring(23,23,15,15,0,c,0)}${c.mix?ring(23,23,9,9,0,c,2):""}</svg>${c.n}</button>`}).join("");
+ $("preview").innerHTML=bracelet(st.s,st.c,st.pt,st.t);
+ $("qty").textContent=st.q;
+ $("price").textContent=money(priceOf(st));
+ $("desc").textContent=st.c.length?`${label(st)} · ${colorNames(st)}`:"Escoge tus colores abajo";
+}
+function renderCart(){
+ $("cartCount").textContent=cart.reduce((a,x)=>a+x.q,0);
+ $("items").innerHTML=cart.length?cart.map((x,i)=>`<div class="item"><div><b>${x.q} × ${label(x)}</b><div class="small">${colorNames(x)}</div><div class="dots">${x.c.map(id=>`<span class="dot" style="background:${byId(id).mix?"conic-gradient("+byId(id).c.join(",")+")":byId(id).c.length>1?"repeating-linear-gradient(45deg,"+byId(id).c[0]+" 0 4px,"+byId(id).c[1]+" 4px 8px)":byId(id).c[0]}"></span>`).join("")}</div></div><div style="display:grid;text-align:right"><b>${money(priceOf(x))}</b><button data-rm="${i}">Quitar</button></div></div>`).join(""):`<div class="empty">Aún no hay pulseras. Diseña una arriba o escoge un combo.</div>`;
+ const z=ZONES[$("zone").value||0],sub=cart.reduce((a,x)=>a+priceOf(x),0);
+ $("lines").textContent=`Pulseras ${money(sub)} · Entrega ${z.p?money(z.p):"a coordinar / gratis"}`;
+ $("total").textContent=money(sub+(cart.length?z.p:0));
+}
+$("zone").innerHTML=ZONES.map((z,i)=>`<option value="${i}">${z.n}${z.p?" · $"+z.p:""}</option>`).join("");
+$("zone").value=1;
+
+$("types").onclick=e=>{const b=e.target.closest("button");if(b){st.t=b.dataset.v;render()}};
+$("styles").onclick=e=>{const b=e.target.closest("button");if(b){st.s=b.dataset.v;render()}};
+$("patterns").onclick=e=>{const b=e.target.closest("button");if(b){st.pt=b.dataset.v;render()}};
+$("sizes").onclick=e=>{const b=e.target.closest("button");if(b){st.z=b.dataset.v;render()}};
+$("pal").onclick=e=>{const b=e.target.closest(".sw");if(!b||b.disabled)return;const id=b.dataset.id,i=st.c.indexOf(id);
+ if(i>=0)st.c.splice(i,1);else if(st.c.length<6)st.c.push(id);else{$("addMsg").textContent="Máximo 6 colores por pulsera";return}
+ $("addMsg").textContent="";render()};
+$("surprise").onclick=()=>{const pool=COLORS.filter(c=>!SOLD_OUT.includes(c.id)&&!c.mix).map(c=>c.id).sort(()=>Math.random()-.5);st.c=pool.slice(0,3+Math.floor(Math.random()*3));render()};
+$("clear").onclick=()=>{st.c=[];render()};
+$("minus").onclick=()=>{st.q=Math.max(1,st.q-1);render()};
+$("plus").onclick=()=>{st.q=Math.min(20,st.q+1);render()};
+$("add").onclick=()=>{if(!st.c.length){$("addMsg").textContent="Escoge al menos un color";return}
+ cart.push({...st,c:[...st.c]});save();renderCart();$("addMsg").textContent="¡Agregada! Puedes diseñar otra.";st.q=1;render()};
+$("items").onclick=e=>{const b=e.target.closest("[data-rm]");if(b){cart.splice(+b.dataset.rm,1);save();renderCart()}};
+$("zone").onchange=renderCart;
+
+$("combos").innerHTML=COMBOS.map((c,i)=>`<div class="card"><svg viewBox="0 0 760 120" aria-hidden="true">${bracelet(c.s,c.c,c.pt)}</svg><h3>${c.n}</h3><div class="small">${STYLES.find(s=>s.id===c.s).n} · ${c.c.map(id=>byId(id).n).join(", ")}</div><div class="row"><b style="font-size:20px">${money(STYLES.find(s=>s.id===c.s).p)}</b><span class="row" style="gap:8px"><button class="btn ghost" data-edit="${i}">Personalizar</button><button class="btn main" data-buy="${i}">Agregar</button></span></div></div>`).join("");
+$("combos").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ const c=COMBOS[b.dataset.edit??b.dataset.buy];const it={t:"pulsera",s:c.s,c:[...c.c],pt:c.pt,z:"adulto",q:1};
+ if(b.dataset.buy!==undefined){cart.push(it);save();renderCart();b.textContent="¡Listo!";setTimeout(()=>b.textContent="Agregar",1400)}
+ else{st=it;render();document.querySelector(".hero").scrollIntoView({behavior:"smooth"})}};
+
+$("form").onsubmit=e=>{e.preventDefault();
+ if(!cart.length){$("formMsg").textContent="Agrega al menos una pulsera primero.";return}
+ const z=ZONES[$("zone").value],sub=cart.reduce((a,x)=>a+priceOf(x),0);
+ const msg=["¡Hola Oro Gold! Quiero pedir:","",...cart.map((x,i)=>`${i+1}) ${x.q} × ${label(x)} — ${colorNames(x)} — ${money(priceOf(x))}`),"",
+  `Entrega: ${z.n}`,`Total: ${money(sub+z.p)}`,`Nombre: ${$("name").value}`,$("addr").value?`Dirección: ${$("addr").value}`:"",$("note").value?`Nota: ${$("note").value}`:"","","Pago con Yappy al confirmar."].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
+ const url=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+ $("formMsg").innerHTML="";$("formMsg").append("Si WhatsApp no se abrió, ",Object.assign(document.createElement("a"),{href:url,target:"_blank",textContent:"toca aquí"}),".");
+};
+render();renderCart();
+}
+</script>
+</body>
+</html>
